@@ -4,6 +4,18 @@ import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import { notFound } from "next/navigation";
 
+// Map local header videos to Drive links. Replace placeholders with actual IDs.
+const caseDriveLinks: Record<string, string> = {
+  "ai_short_film_video.mp4": "https://drive.google.com/file/d/1HECp8fhcLmtqVkqUATtQLo41Cy8RvQwM/view",
+};
+
+function resolveCaseDrive(videoPath?: string) {
+  if (!videoPath) return undefined;
+  const parts = videoPath.split('/');
+  const name = parts[parts.length - 1];
+  return caseDriveLinks[name];
+}
+
 interface CaseStudy {
   id: string;
   title: string;
@@ -504,14 +516,27 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ id: 
           {/* Hero Image / Video */}
           <div className="relative w-full aspect-[16/9] lg:aspect-[21/9] rounded-3xl overflow-hidden mb-20 shadow-[0_0_40px_rgba(168,85,247,0.15)] border border-white/10 group">
             {caseStudy.headerVideo ? (
-              <video
-                src={caseStudy.headerVideo}
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
-              />
+              <>
+                <a
+                  href={resolveCaseDrive(caseStudy.headerVideo) || caseStudy.headerVideo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="absolute inset-0 w-full h-full bg-transparent"
+                  aria-label="Open case study video in new tab"
+                />
+                <Image 
+                  src={caseStudy.headerImage}
+                  alt={caseStudy.title}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-1000 ease-out"
+                  priority
+                />
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                  <div className="w-16 h-16 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center border border-white/20 shadow-lg">
+                    <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 3v18l15-9L5 3z"></path></svg>
+                  </div>
+                </div>
+              </>
             ) : (
               <Image 
                 src={caseStudy.headerImage}

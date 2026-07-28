@@ -5,6 +5,18 @@ import Image from "next/image";
 import Link from "next/link";
 import TiltCard from "../components/TiltCard";
 
+// Map showcase video files to Drive links (replace placeholders with actual IDs)
+const showcaseDriveLinks: Record<string, string> = {
+  "showcase_v2.mp4": "https://drive.google.com/file/d/yyyyyyyy/view",
+};
+
+function resolveShowcaseDrive(videoPath?: string) {
+  if (!videoPath) return undefined;
+  const parts = videoPath.split('/');
+  const name = parts[parts.length - 1];
+  return showcaseDriveLinks[name];
+}
+
 interface ShowcaseProject {
   id: string;
   title: string;
@@ -136,7 +148,16 @@ export default function ShowcasePage() {
               <TiltCard className="w-full h-full relative transition-transform duration-1000 ease-out group-hover:scale-105 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)]">
                 <motion.div layoutId={`image-${proj.id}`} className="w-full h-full relative" style={{ transform: "translateZ(10px)" }}>
                   {proj.video ? (
-                    <video src={proj.video} autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" />
+                    <>
+                      <a
+                        href={resolveShowcaseDrive(proj.video) || proj.video}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="absolute inset-0 w-full h-full"
+                        aria-label={`Open ${proj.title} video in new tab`}
+                      />
+                      <Image src={proj.image} alt={proj.title} fill className="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" />
+                    </>
                   ) : (
                     <Image src={proj.image} alt={proj.title} fill className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700" />
                   )}
@@ -213,7 +234,16 @@ export default function ShowcasePage() {
                 <motion.div layoutId={`card-container-${selectedProject.id}`} className="relative w-full aspect-video rounded-xl overflow-hidden shadow-[0_0_80px_rgba(0,0,0,0.8)] mb-16">
                   <motion.div layoutId={`image-${selectedProject.id}`} className="w-full h-full relative">
                     {selectedProject.video ? (
-                      <video src={selectedProject.video} autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover" />
+                      <>
+                        <a
+                          href={resolveShowcaseDrive(selectedProject.video) || selectedProject.video}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="absolute inset-0 w-full h-full"
+                          aria-label={`Open ${selectedProject.title} video in new tab`}
+                        />
+                        <Image src={selectedProject.image} alt={selectedProject.title} fill className="object-cover" />
+                      </>
                     ) : (
                       <Image src={selectedProject.image} alt={selectedProject.title} fill className="object-cover" />
                     )}

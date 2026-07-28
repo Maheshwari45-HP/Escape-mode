@@ -42,6 +42,16 @@ const adProjects = [
   }
 ];
 
+// No ad Drive links provided yet — fallback will open local video paths if present.
+const adDriveLinks: Record<string, string> = {};
+
+function resolveAdDrive(videoPath?: string) {
+  if (!videoPath) return undefined;
+  const parts = videoPath.split('/');
+  const name = parts[parts.length - 1];
+  return adDriveLinks[name];
+}
+
 export default function AdsPage() {
   return (
     <div className="min-h-screen bg-black text-white selection:bg-purple-900/50 relative overflow-x-hidden">
@@ -84,18 +94,18 @@ export default function AdsPage() {
               style={{ transformStyle: "preserve-3d" }}
             >
               <TiltCard className="aspect-[4/5] bg-white/5 border border-white/10 rounded-xl overflow-hidden relative group shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)]">
-                <video 
-                  src={item.video} 
-                  autoPlay 
-                  loop 
-                  muted 
-                  playsInline 
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                <button
+                  onClick={() => {
+                    const link = resolveAdDrive(item.video);
+                    if (link) window.open(link, '_blank', 'noopener,noreferrer');
+                    else window.open(item.video, '_blank', 'noopener,noreferrer');
+                  }}
+                  className="absolute inset-0 w-full h-full bg-[url('/noise.png')] bg-cover bg-center transition-transform duration-1000 group-hover:scale-110"
+                  aria-label={`Open ${item.title} video in new tab`}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent z-10" style={{ transform: "translateZ(10px)" }}></div>
-                
-                <div className="absolute inset-0 bg-purple-900/10 group-hover:bg-purple-900/30 transition-colors duration-500 z-10 pointer-events-none" style={{ transform: "translateZ(20px)" }}></div>
-                <div className="absolute bottom-8 left-8 z-20" style={{ transform: "translateZ(50px)" }}>
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent z-10"></div>
+                <div className="absolute inset-0 bg-purple-900/10 group-hover:bg-purple-900/30 transition-colors duration-500 z-10 pointer-events-none"></div>
+                <div className="absolute bottom-8 left-8 z-20">
                   <p className="text-white font-bold text-2xl mb-1 drop-shadow-2xl">{item.title}</p>
                   <p className="text-purple-400 text-sm font-medium tracking-widest uppercase drop-shadow-xl">{item.hook}</p>
                 </div>

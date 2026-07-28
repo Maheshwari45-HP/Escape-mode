@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useMemo, useSyncExternalStore } from "react";
+import React, { useState, useEffect, useMemo, useSyncExternalStore } from "react";
 
 const emptySubscribe = () => () => {};
 function useIsMounted() {
@@ -304,6 +304,28 @@ const categories = [
   "AI Short Films"
 ];
 
+// Map local video filenames to their Google Drive links.
+// Replace the REPLACE_WITH_ID placeholders with real Drive file IDs.
+const driveLinks: Record<string, string> = {
+  "ai_short_film_video.mp4": "https://drive.google.com/file/d/1HECp8fhcLmtqVkqUATtQLo41Cy8RvQwM/view",
+  "sizzle_slice_pizza.mp4": "https://drive.google.com/file/d/1OjupZNLYKB-WXS1SF8LLE-4CpoN1otoM/view",
+  "burger_video.mp4": "https://drive.google.com/file/d/1TZEBZh90XJVtUsr7hdIony9iQFizc8S0/view",
+  "oasis_residences.mp4": "https://drive.google.com/file/d/1E-xbKzo4I35u0FnG_uZUhAkyATnS9WGB/view",
+  "automotive_video.mp4": "https://drive.google.com/file/d/1C5tyM00UxKu4x-f12oG4W2c6Xr1nAoBM/view",
+  "golden_samosa_ad.mp4": "https://drive.google.com/file/d/1JnLMIjydYcgEMqOQbJa_5pk6-8IwE0UF/view",
+  "pocket_fm_story.mp4": "https://drive.google.com/file/d/1w2vlp2-qkWBZGJ_zCGTksiNSX5LcxCNn/view",
+  "ganesh_mushak_prank.mp4": "https://drive.google.com/file/d/1IYWmMAyF3j5cf4odHKhkJxfVjX2sF00G/view",
+  "honda_motorcycle.mp4": "https://drive.google.com/file/d/1lEKSl--TUKwq1vfzB_iiplESyMnlv5A4/view",
+  "the_last_goodbye.mp4": "https://drive.google.com/file/d/14dRwcX1LWBBFL5xpkyhcFnt75mvcbH7T/view",
+};
+
+function resolveDriveLink(videoPath: string | undefined) {
+  if (!videoPath) return undefined;
+  const parts = videoPath.split("/");
+  const name = parts[parts.length - 1];
+  return driveLinks[name] || undefined;
+}
+
 const sortOptions = [
   { id: "Featured", label: "Featured" },
   { id: "Newest", label: "Newest" },
@@ -532,14 +554,12 @@ export default function Projects(): React.JSX.Element {
             className="mb-24"
           >
             <div className="relative rounded-3xl overflow-hidden border border-white/10 bg-black/40 backdrop-blur-md shadow-[0_30px_60px_rgba(0,0,0,0.7)] group">
-              {/* Autoplay Background Video */}
+              {/* Background Thumbnail (replaces embedded autoplay video) */}
               <div className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden">
-                <video
-                  src={featuredProject.video}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
+                <Image
+                  src={featuredProject.thumbnail}
+                  alt={featuredProject.title}
+                  fill
                   className="w-full h-full object-cover scale-102 filter brightness-[0.4] transition-all duration-700 group-hover:scale-105"
                 />
                 {/* Premium gradient overlays to make text highly readable */}
@@ -591,7 +611,11 @@ export default function Projects(): React.JSX.Element {
                   {/* Action Row */}
                   <div className="flex flex-wrap items-center gap-4">
                     <button
-                      onClick={() => setSelectedProject(featuredProject)}
+                      onClick={() => {
+                        const link = resolveDriveLink(featuredProject.video);
+                        if (link) window.open(link, "_blank", "noopener,noreferrer");
+                        else window.open(featuredProject.video, "_blank", "noopener,noreferrer");
+                      }}
                       className="inline-flex items-center justify-center gap-2 text-black bg-white hover:bg-white/90 text-base font-semibold px-8 py-4 rounded-full transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_10px_20px_rgba(255,255,255,0.15)] cursor-pointer"
                     >
                       Watch Film
@@ -699,14 +723,19 @@ export default function Projects(): React.JSX.Element {
             className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-8"
           >
             <AnimatePresence mode="popLayout">
-              {gridProjects.map((project, index) => (
-                <ProjectCard 
-                  key={project.id} 
-                  project={project} 
-                  onClick={() => setSelectedProject(project)}
-                  index={index}
-                />
-              ))}
+                {gridProjects.map((project, index) => (
+                  <ProjectCard 
+                    key={project.id} 
+                    project={project} 
+                    onCardClick={() => {
+                      const link = resolveDriveLink(project.video);
+                      if (link) window.open(link, "_blank", "noopener,noreferrer");
+                      else window.open(project.video, "_blank", "noopener,noreferrer");
+                    }}
+                    onOpenDetails={() => setSelectedProject(project)}
+                    index={index}
+                  />
+                ))}
             </AnimatePresence>
           </motion.div>
         )}
@@ -766,16 +795,29 @@ export default function Projects(): React.JSX.Element {
               {/* Scrollable Content */}
               <div className="overflow-y-auto flex-1 p-6 md:p-10 space-y-8 scrollbar-thin">
                 
-                {/* 1. Large Embedded Video Player */}
-                <div className="w-full aspect-[16/9] rounded-2xl overflow-hidden bg-black border border-white/5 relative group/player shadow-2xl">
-                  <video
-                    src={selectedProject.video}
-                    controls
-                    playsInline
-                    autoPlay
-                    className="w-full h-full object-contain"
-                  />
-                </div>
+                  {/* 1. Large Thumbnail leading to Drive (embedded players removed) */}
+                  <div className="w-full aspect-[16/9] rounded-2xl overflow-hidden bg-black border border-white/5 relative group/player shadow-2xl">
+                    <button
+                      onClick={() => {
+                        const link = resolveDriveLink(selectedProject.video);
+                        if (link) window.open(link, "_blank", "noopener,noreferrer");
+                        else window.open(selectedProject.video, "_blank", "noopener,noreferrer");
+                      }}
+                      className="absolute inset-0 w-full h-full bg-transparent"
+                      aria-label="Open video in new tab"
+                    />
+                    <Image
+                      src={selectedProject.thumbnail}
+                      alt={selectedProject.title}
+                      fill
+                      className="object-contain"
+                    />
+                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                      <div className="w-16 h-16 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center border border-white/20 shadow-lg">
+                        <Play className="w-6 h-6 text-white" />
+                      </div>
+                    </div>
+                  </div>
 
                 {/* Tab Layout Container */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-2">
@@ -882,31 +924,13 @@ export default function Projects(): React.JSX.Element {
 /* ================= COMPACT AND INTERACTIVE PROJECT CARD ================= */
 interface ProjectCardProps {
   project: Project;
-  onClick: () => void;
+  onCardClick: () => void; // opens Drive link in new tab
+  onOpenDetails: () => void; // opens details modal
   index: number;
 }
 
-function ProjectCard({ project, onClick, index }: ProjectCardProps) {
+function ProjectCard({ project, onCardClick, onOpenDetails, index }: ProjectCardProps) {
   const [isHovered, setIsHovered] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  // Play/pause the muted preview on hover
-  useEffect(() => {
-    if (videoRef.current) {
-      if (isHovered) {
-        // play return value should be handled because of browser autoplay policy
-        const playPromise = videoRef.current.play();
-        if (playPromise !== undefined) {
-          playPromise.catch(() => {
-            // Safe fallback if autoplay is blocked
-          });
-        }
-      } else {
-        videoRef.current.pause();
-        videoRef.current.currentTime = 0;
-      }
-    }
-  }, [isHovered]);
 
   return (
     <motion.div
@@ -922,7 +946,7 @@ function ProjectCard({ project, onClick, index }: ProjectCardProps) {
       
       {/* Cinematic Thumbnail Area */}
       <div 
-        onClick={onClick}
+        onClick={(e) => { e.stopPropagation(); onCardClick(); }}
         className="relative aspect-[16/9] w-full overflow-hidden bg-black/60 cursor-pointer"
       >
         {/* Main image - zoom in slightly on hover */}
@@ -934,19 +958,8 @@ function ProjectCard({ project, onClick, index }: ProjectCardProps) {
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
         />
 
-        {/* Video Preview Layer on Hover */}
-        <div className={`absolute inset-0 transition-opacity duration-300 ${isHovered ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
-          {isHovered && (
-            <video
-              ref={videoRef}
-              src={project.video}
-              muted
-              loop
-              playsInline
-              className="w-full h-full object-cover"
-            />
-          )}
-        </div>
+          {/* Hover state keeps the thumbnail and play affordance; embedded preview removed */}
+          <div className={`absolute inset-0 transition-opacity duration-300 ${isHovered ? "opacity-100" : "opacity-0 pointer-events-none"}`} />
 
         {/* Gradient Shadow Overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent pointer-events-none" />
@@ -976,7 +989,7 @@ function ProjectCard({ project, onClick, index }: ProjectCardProps) {
       <div className="p-5 flex-1 flex flex-col">
         <div className="flex-1">
           <h4 
-            onClick={onClick}
+            onClick={(e) => { e.stopPropagation(); onOpenDetails(); }}
             className="text-lg font-bold text-white mb-2 line-clamp-1 group-hover:text-purple-300 transition-colors cursor-pointer"
           >
             {project.title}
@@ -1001,7 +1014,7 @@ function ProjectCard({ project, onClick, index }: ProjectCardProps) {
 
         {/* Action Row Links */}
         <div 
-          onClick={onClick}
+          onClick={(e) => { e.stopPropagation(); onCardClick(); }}
           className="flex items-center justify-between pt-4 border-t border-white/5 text-xs font-medium text-white/60 hover:text-purple-300 transition-colors cursor-pointer"
         >
           <span className="flex items-center gap-1">
