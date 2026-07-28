@@ -309,7 +309,7 @@ const categories = [
 const driveLinks: Record<string, string> = {
   "ai_short_film_video.mp4": "https://drive.google.com/file/d/1HECp8fhcLmtqVkqUATtQLo41Cy8RvQwM/view",
   "sizzle_slice_pizza.mp4": "https://drive.google.com/file/d/1OjupZNLYKB-WXS1SF8LLE-4CpoN1otoM/view",
-  "burger_video.mp4": "https://drive.google.com/file/d/1TZEBZh90XJVtUsr7hdIony9iQFizc8S0/view",
+  "burger_video.mp4": "https://drive.google.com/file/d/1TZEBZh90XJVtUsr7hdIony9iQFizc8S0/view?usp=drive_link",
   "oasis_residences.mp4": "https://drive.google.com/file/d/1E-xbKzo4I35u0FnG_uZUhAkyATnS9WGB/view",
   "automotive_video.mp4": "https://drive.google.com/file/d/1C5tyM00UxKu4x-f12oG4W2c6Xr1nAoBM/view",
   "golden_samosa_ad.mp4": "https://drive.google.com/file/d/1JnLMIjydYcgEMqOQbJa_5pk6-8IwE0UF/view",
