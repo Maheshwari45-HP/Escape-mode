@@ -1,0 +1,25 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#110C18" />
+      <stop offset="100%" stop-color="#1F1438" />
+    </linearGradient>
+    <linearGradient id="spotlight" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)" />
+  <rect x="220" y="220" width="1480" height="640" rx="48" fill="#1B102A" opacity="0.95" />
+  <path d="M960 220 L1100 340 L820 340 Z" fill="#F6E9FF" opacity="0.12" />
+  <path d="M420 340 H1500 V760 H420 Z" fill="#120A1C" opacity="0.9" />
+  <path d="M560 420 H1360 V500 H560 Z" fill="#24164E" opacity="0.95" />
+  <path d="M540 560 H1380 V640 H540 Z" fill="#2F1A5D" opacity="0.9" />
+  <circle cx="960" cy="665" r="220" fill="#A37CFF" fill-opacity="0.15" />
+  <rect x="520" y="380" width="880" height="120" rx="26" fill="#0D0712" opacity="0.95" />
+  <text x="960" y="450" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="92" font-weight="800" letter-spacing="2">THE</text>
+  <text x="960" y="520" text-anchor="middle" fill="#C9B0FF" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="600" letter-spacing="1">THEATER</text>
+  <text x="960" y="600" text-anchor="middle" fill="#A28CEC" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="400" letter-spacing="1">A cinematic stage-based AI short film</text>
+  <rect x="520" y="670" width="880" height="24" rx="12" fill="#FFFFFF" opacity="0.08" />
+  <rect x="520" y="730" width="540" height="24" rx="12" fill="#FFFFFF" opacity="0.06" />
+</svg>

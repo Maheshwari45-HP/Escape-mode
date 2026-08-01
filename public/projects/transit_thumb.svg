@@ -1,0 +1,29 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0C0912" />
+      <stop offset="100%" stop-color="#2A1746" />
+    </linearGradient>
+    <linearGradient id="highlight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FCE4FF" stop-opacity="0" />
+      <stop offset="50%" stop-color="#9C5CFF" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#FCE4FF" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)" />
+  <g opacity="0.7">
+    <rect x="160" y="260" width="1600" height="560" rx="48" fill="#0B0712" />
+    <rect x="240" y="340" width="1440" height="400" rx="32" fill="#140D22" />
+    <rect x="240" y="540" width="1440" height="40" rx="20" fill="#24174C" />
+  </g>
+  <rect x="240" y="340" width="1440" height="400" rx="32" fill="url(#highlight)" />
+  <circle cx="560" cy="540" r="220" fill="#7A63D8" fill-opacity="0.2" />
+  <circle cx="1360" cy="540" r="180" fill="#FF9EE0" fill-opacity="0.18" />
+  <rect x="480" y="280" width="880" height="180" rx="28" fill="#0F0820" opacity="0.95" />
+  <text x="960" y="360" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="88" font-weight="800" letter-spacing="2">TRANSIT</text>
+  <text x="960" y="430" text-anchor="middle" fill="#C0B3FF" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="600" letter-spacing="1">AI short film</text>
+  <text x="960" y="500" text-anchor="middle" fill="#A897FF" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="400" letter-spacing="1">Rain. Reflection. Motion.</text>
+  <rect x="520" y="600" width="880" height="24" rx="12" fill="#FFFFFF" opacity="0.08" />
+  <rect x="520" y="660" width="540" height="24" rx="12" fill="#FFFFFF" opacity="0.06" />
+  <rect x="520" y="720" width="420" height="24" rx="12" fill="#FFFFFF" opacity="0.05" />
+</svg>

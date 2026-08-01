@@ -292,6 +292,50 @@ const projectsData: Project[] = [
     client: "Indie AI Film Festival",
     behindTheScenes: ["/projects/the_last_goodbye_thumb.png"],
     slug: "the-last-goodbye"
+  },
+  {
+    id: 20,
+    title: "Transit",
+    category: "AI Short Film",
+    categories: ["All", "AI Short Films"],
+    description: "An atmospheric AI short film capturing motion, reflection, and quiet transit moments in a cinematic urban journey.",
+    duration: "1:35",
+    tools: ["SDXL", "ComfyUI", "Seedance", "Higgsfield AI"],
+    software: ["DaVinci Resolve", "After Effects"],
+    thumbnail: "/projects/transit_thumb.svg",
+    video: "/projects/transit_video.mp4",
+    featured: false,
+    views: 11200,
+    date: "2026-08-01",
+    overview: "Transit translates a late-night train ride into a poetic visual sequence, using AI-generated cinematography, soft neon reflections, and expressive character moments.",
+    objective: "Add a moody, experiential short film to the AI Shorts section with immersive motion, city light textures, and reflective journey storytelling.",
+    workflow: "Produced concept frames in SDXL, refined motion dynamics with ComfyUI, and layered cinematic pacing and color grading in DaVinci Resolve.",
+    prompt: "Cinematic long shot inside a moving train at dusk, blurred city lights outside the window, a lone passenger gazing into the distance, soft neon reflections, rain on glass, filmic atmosphere --ar 16:9",
+    client: "Self-Initiated",
+    behindTheScenes: ["/projects/transit_thumb.svg"],
+    slug: "transit"
+  },
+  {
+    id: 21,
+    title: "The Theater",
+    category: "AI Short Film",
+    categories: ["All", "AI Short Films"],
+    description: "A theatrical AI short film capturing a grand stage, moody backlight, and the quiet tension before curtain rise.",
+    duration: "1:50",
+    tools: ["SDXL", "ComfyUI", "Seedance", "Midjourney"],
+    software: ["DaVinci Resolve", "After Effects"],
+    thumbnail: "/projects/the_theater_thumb.svg",
+    video: "/projects/athe_theatre_video.mp4",
+    featured: false,
+    views: 12800,
+    date: "2026-08-01",
+    overview: "Athé Theatre is a visually rich AI short film that blends architectural theatre grandeur with intimate character emotion in a single dramatic scene.",
+    objective: "Add a cinematic stage-based short film to the AI Shorts collection with theatrical lighting and immersive atmosphere.",
+    workflow: "Built dramatic compositions in Midjourney, refined lighting and motion in SDXL and ComfyUI, then polished the final edit in DaVinci Resolve.",
+    prompt: "Wide theatrical stage shot with ornate arches and deep shadows, a lone actor standing under a single warm spotlight, dramatic volumetric smoke, high-contrast black and white cinematic style --ar 16:9",
+    client: "Self-Initiated",
+    behindTheScenes: ["/projects/the_theater_thumb.svg"],
+    slug: "athe-theatre"
   }
 ];
 
@@ -317,6 +361,8 @@ const driveLinks: Record<string, string> = {
   "ganesh_mushak_prank.mp4": "https://drive.google.com/file/d/1IYWmMAyF3j5cf4odHKhkJxfVjX2sF00G/view",
   "honda_motorcycle.mp4": "https://drive.google.com/file/d/1lEKSl--TUKwq1vfzB_iiplESyMnlv5A4/view",
   "the_last_goodbye.mp4": "https://drive.google.com/file/d/14dRwcX1LWBBFL5xpkyhcFnt75mvcbH7T/view",
+  "transit_video.mp4": "https://drive.google.com/file/d/1DhxHspSjmuEMaa81gnS5c-3bHKv8LCsA/view?usp=drive_link",
+  "athe_theatre_video.mp4": "https://drive.google.com/file/d/1Uf6nqiB5FA3r8AhRVDnEt9jq2tLFep6x/view?usp=drive_link",
 };
 
 function resolveDriveLink(videoPath: string | undefined) {
