@@ -1,0 +1,31 @@
+export const bombessProject = {
+  id: 26,
+  slug: "bombess-beauty",
+  title: "BOMBESS — Beauty in Every Swipe",
+  category: "Beauty Commercial",
+  detailCategory: "Beauty Product Commercial",
+  categories: ["All", "Beauty Commercial"],
+  description:
+    "A short-form beauty product commercial showcasing a rose-toned cosmetic product through product-focused cinematography, natural beauty imagery and an application-led visual narrative.",
+  duration: "9 sec",
+  detailDuration: "Approximately 9 seconds",
+  platform: "LemonPeel.ai",
+  role: "End-to-End Production",
+  projectType: "Personal Concept Project",
+  aspectRatio: "9:16 (Vertical)",
+  overview:
+    "The film combines model-led beauty shots, close-up product compositions and cosmetic application sequences to create a concise advertising experience.",
+  capabilities: [
+    "Concept development and creative direction",
+    "AI-powered visual generation",
+    "Beauty and product art direction",
+    "Cosmetic packaging presentation",
+    "Model continuity",
+    "Application-focused storytelling",
+    "AI video production",
+    "Final editing and visual sequencing",
+  ],
+  video: "/videos/bombess-beauty.mp4",
+  poster: "/projects/bombess-beauty-thumb.jpg",
+  detailPath: "/projects/bombess-beauty",
+};

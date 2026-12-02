@@ -1,0 +1,30 @@
+export const verdeProject = {
+  id: 25,
+  slug: "verde-skincare",
+  title: "VERDE — The Art of Skincare",
+  category: "Beauty Commercial",
+  detailCategory: "Luxury Beauty Commercial / AI Film",
+  categories: ["All", "Beauty Commercial"],
+  description:
+    "A luxury skincare commercial exploring beauty, product aesthetics and sensory visual storytelling through AI-powered visual production.",
+  duration: "16 sec",
+  platform: "LemonPeel.ai",
+  role: "End-to-End Production",
+  projectType: "Personal Concept Project",
+  aspectRatio: "9:16 (Vertical)",
+  overview:
+    "The film combines editorial beauty portraits, premium product compositions, close-up skin visuals and skincare texture sequences to create a cohesive luxury beauty advertising experience.",
+  capabilities: [
+    "Concept development and creative direction",
+    "AI-powered visual generation",
+    "Beauty and product art direction",
+    "Cinematic visual storytelling",
+    "Product-focused compositions",
+    "Macro skincare texture visuals",
+    "AI video production",
+    "Final editing and visual sequencing",
+  ],
+  video: "/videos/verde-skincare.mp4",
+  poster: "/projects/verde-skincare-thumb.jpg",
+  detailPath: "/projects/verde-skincare",
+};

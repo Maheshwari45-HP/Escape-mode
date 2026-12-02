@@ -8,6 +8,12 @@ function useIsMounted() {
 }
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
+import {
+  platformFilmProjects,
+  platformFilmsDescription,
+} from "../data/platformFilms";
+import { bombessProject } from "../data/bombess";
+import { verdeProject } from "../data/verde";
 import { 
   Play, 
   Search, 
@@ -36,20 +42,23 @@ interface Project {
   thumbnail: string;
   video: string;
   featured?: boolean;
-  views: number;
-  date: string;
+  views?: number;
+  date?: string;
   
   // Detailed info for the premium modal
-  overview: string;
-  objective: string;
-  workflow: string;
-  prompt: string;
+  overview?: string;
+  objective?: string;
+  workflow?: string;
+  prompt?: string;
   client?: string;
   behindTheScenes?: string[];
   slug: string;
+  platform?: string;
+  capabilities?: string[];
+  detailPath?: string;
 }
 
-// 15 realistic projects covering all required categories
+// 10 portfolio projects across the remaining categories
 const projectsData: Project[] = [
   {
     id: 1,
@@ -118,50 +127,6 @@ const projectsData: Project[] = [
     slug: "classic-burger-sizzle"
   },
   {
-    id: 3,
-    title: "The Oasis Residences",
-    category: "Real Estate Commercial",
-    categories: ["All", "Real Estate Commercials"],
-    description: "A cinematic walkthrough of a modernist luxury penthouse, showing off architectural details and sunset reflections.",
-    duration: "1:15",
-    tools: ["Midjourney", "Higgsfield AI", "Flora AI", "SDXL"],
-    software: ["After Effects", "Premiere Pro"],
-    thumbnail: "/projects/oasis_residences_thumb.png",
-    video: "/projects/oasis_residences.mp4",
-    featured: false,
-    views: 8900,
-    date: "2026-04-20",
-    overview: "An immersive real estate visualization commercial presenting a high-end luxury villa. This project highlights seamless indoor-outdoor transitions and photorealistic light refractions.",
-    objective: "Simulate a premium drone and steadicam tour of a high-end architectural property before construction begins.",
-    workflow: "Generated floor plans and aesthetic styles in Midjourney, animated fluid fly-throughs using Flora AI node workflows and Higgsfield AI, and edited in Premiere.",
-    prompt: "Cinematic slow steadycam shot, walking from a luxurious minimalist living room out to a sunlit infinity pool overlooking a red desert canyon at sunset, luxury real estate showcase --ar 16:9",
-    client: "Horizon Developments",
-    behindTheScenes: ["/projects/project-1.png", "/projects/hospital.png"],
-    slug: "oasis-residences"
-  },
-  {
-    id: 6,
-    title: "Hyperion Supercar Reveal",
-    category: "Automotive",
-    categories: ["All", "Automotive"],
-    description: "A high-speed promotional video showcasing an electric supercar drifting through neon-lit city streets.",
-    duration: "1:20",
-    tools: ["SDXL", "ComfyUI", "Higgsfield AI"],
-    software: ["DaVinci Resolve", "Premiere Pro"],
-    thumbnail: "/projects/automotive_thumb.jpg",
-    video: "/projects/automotive_video.mp4",
-    featured: false,
-    views: 19500,
-    date: "2026-06-10",
-    overview: "An automotive marketing concept showcasing the high-performance capabilities of a futuristic electric sports car. Focuses on speed, rain particle effects, and neon reflections.",
-    objective: "Deliver a commercial that highlights fast tracking camera shots, realistic car reflections, and wheel spinning motion.",
-    workflow: "Car concepts generated in SDXL and ComfyUI pipelines. Motion paths and drift angles generated with Higgsfield AI camera control. Final compositing and speed ramping in DaVinci.",
-    prompt: "Sleek matte-black electric sports car drifting on wet city streets at night, glowing neon tires, rain droplets hitting the camera lens, extreme motion blur, action shot --ar 16:9",
-    client: "Hyperion Motors",
-    behindTheScenes: ["/projects/project-2.png", "/projects/project-1.png"],
-    slug: "hyperion-supercar"
-  },
-  {
     id: 22,
     title: "Mahindra Thar",
     category: "Automotive",
@@ -182,28 +147,6 @@ const projectsData: Project[] = [
     client: "Mahindra Automotive",
     behindTheScenes: ["/projects/automotive_thumb.jpg"],
     slug: "mahindra-thar"
-  },
-  {
-    id: 7,
-    title: "Vanguard Global Tech",
-    category: "Corporate Film",
-    categories: ["All", "Corporate Films"],
-    description: "A clean, modern corporate presentation detailing global tech solutions and team collaboration.",
-    duration: "2:00",
-    tools: ["Midjourney", "Flora AI", "Seedance"],
-    software: ["Premiere Pro", "After Effects"],
-    thumbnail: "/projects/corporate_thumb.jpg",
-    video: "/ads/web_ser_ad.mp4",
-    featured: false,
-    views: 7400,
-    date: "2026-03-12",
-    overview: "A brand anthem video for a multinational green-tech enterprise. It combines high-end office environments, solar farms, and abstract data graphics into a unified corporate vision.",
-    objective: "Establish a warm, trustworthy, and technologically advanced image for corporate clients.",
-    workflow: "Designed b-roll sequences using Midjourney concept design, animated frames using Flora AI node workflows and Seedance, added clean lower thirds in After Effects.",
-    prompt: "Architectural clean tech corporate office, diverse business professionals working around a large clean table, warm sun rays filtering through windows, corporate cinematography --ar 16:9",
-    client: "Vanguard Tech Group",
-    behindTheScenes: ["/projects/hospital.png", "/projects/hospital-dashboard.png"],
-    slug: "vanguard-global-tech"
   },
   {
     id: 15,
@@ -294,28 +237,6 @@ const projectsData: Project[] = [
     slug: "honda-motorcycle-commercial"
   },
   {
-    id: 19,
-    title: "The Last Goodbye",
-    category: "AI Short Film",
-    categories: ["All", "AI Short Films"],
-    description: "A poignant, moody short film capturing an emotional farewell conversation between two people at a quiet urban café.",
-    duration: "2:15",
-    tools: ["Midjourney", "Seedance", "Flora AI", "ComfyUI"],
-    software: ["DaVinci Resolve", "Premiere Pro"],
-    thumbnail: "/projects/the_last_goodbye_thumb.png",
-    video: "/projects/the_last_goodbye.mp4",
-    featured: false,
-    views: 17800,
-    date: "2026-07-28",
-    overview: "A cinematic drama short film illustrating a quiet, bitter-sweet farewell moment in a modern coffee shop. Warm ambient overhead lighting and large glass windows highlight subtle emotional micro-expressions.",
-    objective: "Capture authentic human emotion, subtle facial gestures, and naturalistic restaurant lighting with generative AI cinematography.",
-    workflow: "Character frames and ambient café surroundings generated in Midjourney. Smooth camera movements and facial performances rendered with Seedance & Flora AI node workflows. Mastered in DaVinci Resolve.",
-    prompt: "Cinematic shot of a young man and woman sitting across a wooden table in a stylish modern café with large glass windows, coffee cups between them, solemn emotional expressions, natural ambient overhead lights, 35mm film photography style --ar 16:9",
-    client: "Indie AI Film Festival",
-    behindTheScenes: ["/projects/the_last_goodbye_thumb.png"],
-    slug: "the-last-goodbye"
-  },
-  {
     id: 20,
     title: "Transit",
     category: "AI Short Film",
@@ -358,16 +279,35 @@ const projectsData: Project[] = [
     client: "Self-Initiated",
     behindTheScenes: ["/projects/the_theater_thumb.svg"],
     slug: "athe-theatre"
-  }
+  },
+  ...platformFilmProjects.map((film) => ({
+    ...film,
+    tools: film.capabilities,
+    software: [film.platform],
+    thumbnail: film.poster,
+  })),
+  {
+    ...verdeProject,
+    tools: verdeProject.capabilities,
+    software: [verdeProject.platform],
+    thumbnail: verdeProject.poster,
+  },
+  {
+    ...bombessProject,
+    tools: bombessProject.capabilities,
+    software: [bombessProject.platform],
+    thumbnail: bombessProject.poster,
+  },
 ];
 
 const categories = [
   "All",
   "Food Commercials",
-  "Real Estate Commercials",
   "Automotive",
-  "Corporate Films",
-  "AI Short Films"
+  "AI Short Films",
+  "AI Platform Films",
+  "AI Product Films",
+  "Beauty Commercial"
 ];
 
 // Map local video filenames to their Google Drive links.
@@ -376,14 +316,11 @@ const driveLinks: Record<string, string> = {
   "ai_short_film_video.mp4": "https://drive.google.com/file/d/1HECp8fhcLmtqVkqUATtQLo41Cy8RvQwM/view",
   "sizzle_slice_pizza.mp4": "https://drive.google.com/file/d/1OjupZNLYKB-WXS1SF8LLE-4CpoN1otoM/view",
   "burger_video.mp4": "https://drive.google.com/file/d/1TZEBZh90XJVtUsr7hdIony9iQFizc8S0/view?usp=drive_link",
-  "oasis_residences.mp4": "https://drive.google.com/file/d/1E-xbKzo4I35u0FnG_uZUhAkyATnS9WGB/view",
-  "automotive_video.mp4": "https://drive.google.com/file/d/1C5tyM00UxKu4x-f12oG4W2c6Xr1nAoBM/view",
   "golden_samosa_ad.mp4": "https://drive.google.com/file/d/1JnLMIjydYcgEMqOQbJa_5pk6-8IwE0UF/view",
   "pocket_fm_story.mp4": "https://drive.google.com/file/d/1w2vlp2-qkWBZGJ_zCGTksiNSX5LcxCNn/view",
   "ganesh_mushak_prank.mp4": "https://drive.google.com/file/d/1IYWmMAyF3j5cf4odHKhkJxfVjX2sF00G/view",
   "honda_motorcycle.mp4": "https://drive.google.com/file/d/1lEKSl--TUKwq1vfzB_iiplESyMnlv5A4/view",
   "mahindra_thar.mp4": "https://drive.google.com/file/d/1d8LXorpxaFN0JlK7EfoBAcxUZdcMU5S5/view?usp=drive_link",
-  "the_last_goodbye.mp4": "https://drive.google.com/file/d/14dRwcX1LWBBFL5xpkyhcFnt75mvcbH7T/view",
   "transit_video.mp4": "https://drive.google.com/file/d/1DhxHspSjmuEMaa81gnS5c-3bHKv8LCsA/view?usp=drive_link",
   "athe_theatre_video.mp4": "https://drive.google.com/file/d/1Uf6nqiB5FA3r8AhRVDnEt9jq2tLFep6x/view?usp=drive_link",
 };
@@ -469,39 +406,48 @@ export default function Projects(): React.JSX.Element {
     // 3. Sort projects
     result.sort((a, b) => {
       if (sortBy === "Newest") {
-        return new Date(b.date).getTime() - new Date(a.date).getTime();
+        return new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime();
       }
       if (sortBy === "Most Viewed") {
-        return b.views - a.views;
+        return (b.views ?? 0) - (a.views ?? 0);
       }
       if (sortBy === "Commercials") {
         const isAComm = a.categories.some(c => c.includes("Commercial") || c.includes("Ad"));
         const isBComm = b.categories.some(c => c.includes("Commercial") || c.includes("Ad"));
         if (isAComm && !isBComm) return -1;
         if (!isAComm && isBComm) return 1;
-        return b.views - a.views; // tie breaker
+        return (b.views ?? 0) - (a.views ?? 0); // tie breaker
       }
       if (sortBy === "Animation") {
         const isAAnim = a.categories.some(c => c.includes("Animation") || c.includes("Style") || c.includes("3D"));
         const isBAnim = b.categories.some(c => c.includes("Animation") || c.includes("Style") || c.includes("3D"));
         if (isAAnim && !isBAnim) return -1;
         if (!isAAnim && isBAnim) return 1;
-        return b.views - a.views; // tie breaker
+        return (b.views ?? 0) - (a.views ?? 0); // tie breaker
       }
       // "Featured"
       const featA = a.featured ? 1 : 0;
       const featB = b.featured ? 1 : 0;
       if (featA !== featB) return featB - featA;
-      return b.views - a.views; // tie breaker
+      return (b.views ?? 0) - (a.views ?? 0); // tie breaker
     });
+
+    if (sortBy === "Featured") {
+      const echoesIndex = result.findIndex(project => project.slug === "echoes-of-tomorrow");
+      const transitIndex = result.findIndex(project => project.slug === "transit");
+      if (echoesIndex !== -1 && transitIndex !== -1) {
+        [result[echoesIndex], result[transitIndex]] = [result[transitIndex], result[echoesIndex]];
+      }
+    }
 
     return result;
   }, [selectedCategory, searchQuery, sortBy]);
 
   // Grab the featured project (or first project) for the Hero presentation
   const featuredProject = useMemo(() => {
+    if (sortBy === "Featured") return filteredAndSortedProjects[0] || projectsData[0];
     return projectsData.find(p => p.featured) || projectsData[0];
-  }, []);
+  }, [filteredAndSortedProjects, sortBy]);
 
   // Filter projects for grid (exclude featured project to avoid redundancy, unless filtered)
   const gridProjects = useMemo(() => {
@@ -777,6 +723,12 @@ export default function Projects(): React.JSX.Element {
           </div>
         </div>
 
+        {(selectedCategory === "AI Platform Films" || selectedCategory === "AI Product Films") && (
+          <p className="mb-8 max-w-3xl text-sm leading-relaxed text-white/60 md:text-base">
+            {platformFilmsDescription}
+          </p>
+        )}
+
         {/* ================= VIDEOS GRID ================= */}
         {gridProjects.length === 0 ? (
           <div className="text-center py-20 border border-white/5 rounded-3xl bg-white/5 backdrop-blur-sm">
@@ -797,11 +749,25 @@ export default function Projects(): React.JSX.Element {
                     key={project.id} 
                     project={project} 
                     onCardClick={() => {
+                      if (project.slug === verdeProject.slug) {
+                        window.location.assign(verdeProject.detailPath);
+                        return;
+                      }
+                      if (project.detailPath) {
+                        window.location.assign(project.detailPath);
+                        return;
+                      }
                       const link = resolveDriveLink(project.video);
                       if (link) window.open(link, "_blank", "noopener,noreferrer");
                       else window.open(project.video, "_blank", "noopener,noreferrer");
                     }}
-                    onOpenDetails={() => setSelectedProject(project)}
+                    onOpenDetails={() => {
+                      if (project.detailPath) {
+                        window.location.assign(project.detailPath);
+                        return;
+                      }
+                      setSelectedProject(project);
+                    }}
                     index={index}
                   />
                 ))}
@@ -864,29 +830,33 @@ export default function Projects(): React.JSX.Element {
               {/* Scrollable Content */}
               <div className="overflow-y-auto flex-1 p-6 md:p-10 space-y-8 scrollbar-thin">
                 
-                  {/* 1. Large Thumbnail leading to Drive (embedded players removed) */}
-                  <div className="w-full aspect-[16/9] rounded-2xl overflow-hidden bg-black border border-white/5 relative group/player shadow-2xl">
-                    <button
-                      onClick={() => {
-                        const link = resolveDriveLink(selectedProject.video);
-                        if (link) window.open(link, "_blank", "noopener,noreferrer");
-                        else window.open(selectedProject.video, "_blank", "noopener,noreferrer");
-                      }}
-                      className="absolute inset-0 w-full h-full bg-transparent"
-                      aria-label="Open video in new tab"
-                    />
-                    <Image
-                      src={selectedProject.thumbnail}
-                      alt={selectedProject.title}
-                      fill
-                      className="object-contain"
-                    />
-                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                      <div className="w-16 h-16 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center border border-white/20 shadow-lg">
-                        <Play className="w-6 h-6 text-white" />
+                  {selectedProject.slug !== "mahindra-thar" && (
+                    <>
+                      {/* 1. Large Thumbnail leading to Drive (embedded players removed) */}
+                      <div className="w-full aspect-[16/9] rounded-2xl overflow-hidden bg-black border border-white/5 relative group/player shadow-2xl">
+                        <button
+                          onClick={() => {
+                            const link = resolveDriveLink(selectedProject.video);
+                            if (link) window.open(link, "_blank", "noopener,noreferrer");
+                            else window.open(selectedProject.video, "_blank", "noopener,noreferrer");
+                          }}
+                          className="absolute inset-0 w-full h-full bg-transparent"
+                          aria-label="Open video in new tab"
+                        />
+                        <Image
+                          src={selectedProject.thumbnail}
+                          alt={selectedProject.title}
+                          fill
+                          className="object-contain"
+                        />
+                        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                          <div className="w-16 h-16 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center border border-white/20 shadow-lg">
+                            <Play className="w-6 h-6 text-white" />
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                  </div>
+                    </>
+                  )}
 
                 {/* Tab Layout Container */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-2">
@@ -943,7 +913,7 @@ export default function Projects(): React.JSX.Element {
                           <span>Release Date:</span>
                         </div>
                         <span className="text-white text-sm font-medium text-right">
-                          {new Date(selectedProject.date).toLocaleDateString("en-US", { year: "numeric", month: "long" })}
+                          {selectedProject.date && new Date(selectedProject.date).toLocaleDateString("en-US", { year: "numeric", month: "long" })}
                         </span>
                       </div>
 
@@ -1010,49 +980,61 @@ function ProjectCard({ project, onCardClick, onOpenDetails, index }: ProjectCard
       transition={{ duration: 0.4, delay: Math.min(index * 0.05, 0.3) }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="group flex flex-col bg-[#140b24]/40 border border-white/5 rounded-2xl overflow-hidden hover:bg-[#1c1130]/60 hover:shadow-[0_15px_35px_rgba(168,85,247,0.15)] hover:border-purple-500/20 hover:-translate-y-2 transition-all duration-300 w-full"
+      onClick={() => project.detailPath && window.location.assign(project.detailPath)}
+      onKeyDown={(event) => {
+        if (project.detailPath && event.key === "Enter") {
+          window.location.assign(project.detailPath);
+        }
+      }}
+      role={project.detailPath ? "link" : undefined}
+      tabIndex={project.detailPath ? 0 : undefined}
+      className={`group flex flex-col bg-[#140b24]/40 border border-white/5 rounded-2xl overflow-hidden hover:bg-[#1c1130]/60 hover:shadow-[0_15px_35px_rgba(168,85,247,0.15)] hover:border-purple-500/20 hover:-translate-y-2 transition-all duration-300 w-full ${project.detailPath ? "cursor-pointer" : ""}`}
     >
       
-      {/* Cinematic Thumbnail Area */}
-      <div 
-        onClick={(e) => { e.stopPropagation(); onCardClick(); }}
-        className="relative aspect-[16/9] w-full overflow-hidden bg-black/60 cursor-pointer"
-      >
-        {/* Main image - zoom in slightly on hover */}
-        <Image
-          src={project.thumbnail}
-          alt={project.title}
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
-        />
+      {project.slug !== "mahindra-thar" && (
+        <>
+          {/* Cinematic Thumbnail Area */}
+          <div 
+            onClick={(e) => { e.stopPropagation(); onCardClick(); }}
+            className="relative aspect-[16/9] w-full overflow-hidden bg-black/60 cursor-pointer"
+          >
+            {/* Main image - zoom in slightly on hover */}
+            <Image
+              src={project.thumbnail}
+              alt={project.title}
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
+            />
 
-          {/* Hover state keeps the thumbnail and play affordance; embedded preview removed */}
-          <div className={`absolute inset-0 transition-opacity duration-300 ${isHovered ? "opacity-100" : "opacity-0 pointer-events-none"}`} />
+            {/* Hover state keeps the thumbnail and play affordance; embedded preview removed */}
+            <div className={`absolute inset-0 transition-opacity duration-300 ${isHovered ? "opacity-100" : "opacity-0 pointer-events-none"}`} />
 
-        {/* Gradient Shadow Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent pointer-events-none" />
+            {/* Gradient Shadow Overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent pointer-events-none" />
 
-        {/* Play Icon Fade In */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <div className="w-12 h-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center border border-white/20 shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
-            <Play className="w-5 h-5 text-white fill-white ml-0.5" />
+            {/* Play Icon Fade In */}
+            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <div className="w-12 h-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center border border-white/20 shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                <Play className="w-5 h-5 text-white fill-white ml-0.5" />
+              </div>
+            </div>
+
+            {/* Floating Category Badge & Duration */}
+            <div className="absolute top-3 left-3 z-10 flex items-center gap-1.5">
+              <span className="px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-[#be9ff2] text-[10px] font-semibold uppercase tracking-wider border border-white/10">
+                {project.category}
+              </span>
+            </div>
+
+            {/* Floating Duration in bottom-right */}
+            <div className="absolute bottom-3 right-3 z-10 flex items-center gap-1 text-white/80 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded-md text-[10px] border border-white/10">
+              <Clock className="w-3 h-3" />
+              <span>{project.duration}</span>
+            </div>
           </div>
-        </div>
-
-        {/* Floating Category Badge & Duration */}
-        <div className="absolute top-3 left-3 z-10 flex items-center gap-1.5">
-          <span className="px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-[#be9ff2] text-[10px] font-semibold uppercase tracking-wider border border-white/10">
-            {project.category}
-          </span>
-        </div>
-
-        {/* Floating Duration in bottom-right */}
-        <div className="absolute bottom-3 right-3 z-10 flex items-center gap-1 text-white/80 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded-md text-[10px] border border-white/10">
-          <Clock className="w-3 h-3" />
-          <span>{project.duration}</span>
-        </div>
-      </div>
+        </>
+      )}
 
       {/* Info Details Area */}
       <div className="p-5 flex-1 flex flex-col">
